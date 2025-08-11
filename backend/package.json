@@ -1,4 +1,7 @@
 {
+  
+  "type": "module",
+
   "name": "project-final-backend",
   "version": "1.0.0",
   "description": "Server part of final project",
