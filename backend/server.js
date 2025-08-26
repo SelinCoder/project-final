@@ -1,7 +1,10 @@
+import dotenv from "dotenv";
+dotenv.config();
 import express from "express";
 import cors from "cors";
 import mongoose from "mongoose";
 import activitiesRoute from "./routes/activities.js";
+import authRoute from "./routes/auth.js";
 
 const mongoUrl = process.env.MONGO_URL || "mongodb://localhost/final-project";
 
@@ -24,6 +27,7 @@ mongoose
       res.send("Hello Technigo!");
     });
 
+    app.use("/api/auth", authRoute);  
     app.use("/api/activities", activitiesRoute);
 
     app.listen(port, () => {

@@ -1,0 +1,23 @@
+### REGISTER
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "selin",
+  "email": "selin@example.com",
+  "password": "hemligt123"
+}
+
+### LOGIN
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "selin@example.com",
+  "password": "hemligt123"
+}
+
+### ME (byt TOKEN_HÄR efter att du kört LOGIN)
+GET http://localhost:8080/api/auth/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YWMxMzFjOTVmMzJkNWZhYjQyZjM2OCIsInVzZXJuYW1lIjoic2VsaW4iLCJpYXQiOjE3NTYxMDc2OTAsImV4cCI6MTc1NjcxMjQ5MH0.ESKLEyOZJ9eDgmjuihIZAGY4TUXZYFv2Gy70XZhdQnA
+
