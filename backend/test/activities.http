@@ -1,0 +1,27 @@
+@host = http://localhost:8080
+@token = PASTE_YOUR_LOGIN_TOKEN_HERE   // klistra din token här efter att du kört login i auth.http
+
+### LISTA (publik)
+GET {{host}}/api/activities
+
+### SKAPA (skyddad)
+POST {{host}}/api/activities 
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Barnvagnspromenad",
+  "description": "Lugn runda i parken",
+  "date": "2025-09-01T09:30:00.000Z",
+  "location": "Tantolunden",
+  "minAge": 0,
+  "maxAge": 2
+}
+
+### JOIN (skyddad)
+POST {{host}}/api/activities/{{lastCreatedId}}/join
+Authorization: Bearer {{token}}
+
+### LEAVE (skyddad)
+POST {{host}}/api/activities/{{lastCreatedId}}/leave
+Authorization: Bearer {{token}}

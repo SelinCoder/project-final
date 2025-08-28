@@ -7,7 +7,8 @@ export async function apiPost(path, body, token) {
       "Content-Type": "application/json",
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
-    body: JSON.stringify(body),
+    // skicka bara body om det finns något
+    ...(body ? { body: JSON.stringify(body) } : {}),
   });
   const data = await res.json();
   if (!res.ok) throw new Error(data.message || "Request failed");

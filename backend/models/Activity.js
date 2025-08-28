@@ -1,15 +1,22 @@
 import mongoose from "mongoose";
 
-// Mall för hur en aktivitet ska se ut
-const ActivitySchema = new mongoose.Schema({
-  name:   { type: String, required: true }, // Namn på aktiviteten
-  area:   { type: String, required: true }, // Område/stadsdel
-  date:   { type: String, required: true }, // Datum i textformat
-  minAge: { type: Number, required: true }, // Minimiålder
-  maxAge: { type: Number, required: true }  // Maxålder
-}, { timestamps: true });
+const activitySchema = new mongoose.Schema(
+  {
+    title:       { type: String, required: true },    // rubrik
+    description: { type: String, default: "" },       // valfri beskrivning
+    date:        { type: Date, required: true },      // riktig Date -> lätt att sortera/filtera
+    location:    { type: String, required: true },    // t.ex. område/plats
+    minAge:      { type: Number, required: true },
+    maxAge:      { type: Number, required: true },
 
-// Skapa en modell baserad på mallen
-const Activity = mongoose.model("Activity", ActivitySchema);
+    createdBy:   { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+    participants:{ type: [ { type: mongoose.Schema.Types.ObjectId, ref: "User" } ], default: [] },
+  },
+  { timestamps: true }
+);
 
-export default Activity;
+// (frivilligt men bra): index för bättre filter/sök
+activitySchema.index({ date: 1 });
+activitySchema.index({ location: 1 });
+
+export default mongoose.model("Activity", activitySchema);
