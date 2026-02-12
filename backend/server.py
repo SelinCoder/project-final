@@ -210,6 +210,14 @@ def get_hour_insight(hourly_data: Dict[str, Dict[str, int]]) -> List[str]:
 async def root():
     return {"message": "Baby Translator API - Powered by Dunstan Baby Language"}
 
+@api_router.get("/images/{filename}")
+async def get_image(filename: str):
+    """Serve generated baby images"""
+    image_path = ROOT_DIR / "static" / "images" / filename
+    if not image_path.exists():
+        raise HTTPException(status_code=404, detail="Image not found")
+    return FileResponse(image_path, media_type="image/png")
+
 @api_router.get("/sounds", response_model=List[DunstanSound])
 async def get_all_sounds():
     """Get all Dunstan Baby Language sounds and their meanings"""
