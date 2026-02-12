@@ -26,12 +26,22 @@ Build a Baby Translator app using Dunstan Baby Language. Parents can record thei
 - **Database**: MongoDB (for status checks only)
 
 ## What's Been Implemented (January 2026)
+### Phase 1 - MVP
 - Homepage with animated baby icon and Start button
 - Recording page with MediaRecorder API integration
 - AI analysis endpoint using OpenAI Whisper
 - Result page with color-coded Dunstan categories
 - Info page with educational content about Dunstan Baby Language
 - Responsive soft pastel design with neo-brutalist elements
+
+### Phase 2 - Enhanced Features
+- Sample audio playback for each Dunstan sound (Info page)
+- Real-time audio waveform visualization during recording
+- Share result feature (WhatsApp, Twitter, Facebook, Copy)
+- Email popup after first result for community signup
+- Statistics dashboard with pattern tracking (time-of-day, distribution)
+- Member tracking with email-based persistence
+- Microphone permission guide (shows when access denied)
 
 ## API Endpoints
 - `GET /api/` - Health check
