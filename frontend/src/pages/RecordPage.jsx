@@ -5,18 +5,23 @@ import { Mic, Square, Home, Loader2 } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { toast } from "sonner";
 import axios from "axios";
+import AudioWaveform from "../components/AudioWaveform";
+import { useMember } from "../context/MemberContext";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
 const RecordPage = () => {
   const navigate = useNavigate();
+  const { member } = useMember();
   const [isRecording, setIsRecording] = useState(false);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [recordingTime, setRecordingTime] = useState(0);
+  const [analyser, setAnalyser] = useState(null);
   const mediaRecorderRef = useRef(null);
   const chunksRef = useRef([]);
   const timerRef = useRef(null);
+  const audioContextRef = useRef(null);
 
   useEffect(() => {
     return () => {
@@ -26,12 +31,24 @@ const RecordPage = () => {
       if (mediaRecorderRef.current && mediaRecorderRef.current.state === "recording") {
         mediaRecorderRef.current.stop();
       }
+      if (audioContextRef.current) {
+        audioContextRef.current.close();
+      }
     };
   }, []);
 
   const startRecording = async () => {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      
+      // Setup audio analyser for waveform visualization
+      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      audioContextRef.current = audioContext;
+      const source = audioContext.createMediaStreamSource(stream);
+      const analyserNode = audioContext.createAnalyser();
+      analyserNode.fftSize = 256;
+      source.connect(analyserNode);
+      setAnalyser(analyserNode);
       
       mediaRecorderRef.current = new MediaRecorder(stream, {
         mimeType: 'audio/webm'
@@ -47,6 +64,12 @@ const RecordPage = () => {
       
       mediaRecorderRef.current.onstop = async () => {
         stream.getTracks().forEach(track => track.stop());
+        setAnalyser(null);
+        
+        if (audioContextRef.current) {
+          audioContextRef.current.close();
+          audioContextRef.current = null;
+        }
         
         if (chunksRef.current.length > 0) {
           const audioBlob = new Blob(chunksRef.current, { type: 'audio/webm' });
@@ -88,7 +111,13 @@ const RecordPage = () => {
       const formData = new FormData();
       formData.append('audio', audioBlob, 'recording.webm');
       
-      const response = await axios.post(`${API}/analyze-cry`, formData, {
+      // Add member email if logged in
+      let url = `${API}/analyze-cry`;
+      if (member?.email) {
+        url += `?member_email=${encodeURIComponent(member.email)}`;
+      }
+      
+      const response = await axios.post(url, formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
@@ -161,7 +190,7 @@ const RecordPage = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              className="text-center"
+              className="text-center w-full max-w-lg"
             >
               <h2 
                 className="text-3xl md:text-5xl font-bold text-[#2D2D2D] mb-2"
@@ -176,21 +205,17 @@ const RecordPage = () => {
                 }
               </p>
 
-              {/* Recording Visualization */}
+              {/* Audio Waveform Visualization */}
+              <AudioWaveform isRecording={isRecording} analyser={analyser} />
+
+              {/* Recording Timer */}
               {isRecording && (
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="mb-8"
+                  className="mb-6"
                 >
-                  <div className="recording-wave mb-4">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                  </div>
-                  <p className="text-2xl font-bold text-[#FF8FAB]" style={{ fontFamily: 'Fredoka, sans-serif' }}>
+                  <p className="text-3xl font-bold text-[#FF8FAB]" style={{ fontFamily: 'Fredoka, sans-serif' }}>
                     {formatTime(recordingTime)}
                   </p>
                 </motion.div>
@@ -232,22 +257,24 @@ const RecordPage = () => {
               </motion.button>
 
               {/* Instructions */}
-              <div className="mt-10 max-w-md mx-auto">
-                <div className="bg-white rounded-2xl border-2 border-[#2D2D2D] shadow-brutal p-6">
-                  <h3 
-                    className="font-bold text-lg mb-3 text-[#2D2D2D]"
-                    style={{ fontFamily: 'Fredoka, sans-serif' }}
-                  >
-                    Tips for Best Results
-                  </h3>
-                  <ul className="text-left text-[#4A4A4A] space-y-2">
-                    <li>• Hold your phone close to your baby</li>
-                    <li>• Record in a quiet environment</li>
-                    <li>• Capture at least 3-5 seconds of crying</li>
-                    <li>• Try to record at the start of the cry</li>
-                  </ul>
+              {!isRecording && (
+                <div className="mt-10 max-w-md mx-auto">
+                  <div className="bg-white rounded-2xl border-2 border-[#2D2D2D] shadow-brutal p-6">
+                    <h3 
+                      className="font-bold text-lg mb-3 text-[#2D2D2D]"
+                      style={{ fontFamily: 'Fredoka, sans-serif' }}
+                    >
+                      Tips for Best Results
+                    </h3>
+                    <ul className="text-left text-[#4A4A4A] space-y-2">
+                      <li>• Hold your phone close to your baby</li>
+                      <li>• Record in a quiet environment</li>
+                      <li>• Capture at least 3-5 seconds of crying</li>
+                      <li>• Try to record at the start of the cry</li>
+                    </ul>
+                  </div>
                 </div>
-              </div>
+              )}
             </motion.div>
           )}
         </AnimatePresence>

@@ -1,10 +1,12 @@
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Mic, Info, Baby } from "lucide-react";
+import { Mic, Info, Baby, BarChart3 } from "lucide-react";
 import { Button } from "../components/ui/button";
+import { useMember } from "../context/MemberContext";
 
 const HomePage = () => {
   const navigate = useNavigate();
+  const { member } = useMember();
 
   return (
     <div className="min-h-screen bg-[#FDFBF7] flex flex-col">
@@ -16,15 +18,28 @@ const HomePage = () => {
             Baby Translator
           </span>
         </div>
-        <Button
-          variant="outline"
-          onClick={() => navigate("/info")}
-          className="rounded-full border-2 border-[#2D2D2D] shadow-brutal btn-press"
-          data-testid="info-button"
-        >
-          <Info className="w-5 h-5 mr-2" />
-          Learn More
-        </Button>
+        <div className="flex gap-2">
+          {member && (
+            <Button
+              variant="outline"
+              onClick={() => navigate("/stats")}
+              className="rounded-full border-2 border-[#2D2D2D] shadow-brutal btn-press"
+              data-testid="stats-button"
+            >
+              <BarChart3 className="w-5 h-5 mr-2" />
+              Stats
+            </Button>
+          )}
+          <Button
+            variant="outline"
+            onClick={() => navigate("/info")}
+            className="rounded-full border-2 border-[#2D2D2D] shadow-brutal btn-press"
+            data-testid="info-button"
+          >
+            <Info className="w-5 h-5 mr-2" />
+            Learn
+          </Button>
+        </div>
       </header>
 
       {/* Main Content */}
@@ -52,6 +67,12 @@ const HomePage = () => {
           >
             What's Baby Saying?
           </h1>
+          
+          {member && (
+            <p className="text-lg text-[#FF8FAB] font-bold mb-2">
+              Welcome back{member.name ? `, ${member.name}` : ''}! 👋
+            </p>
+          )}
           
           <p className="text-lg md:text-xl text-[#4A4A4A] mb-8 leading-relaxed">
             Record your baby's cry and discover what they're trying to tell you using the 

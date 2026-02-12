@@ -1,19 +1,36 @@
+import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
-import { Home, Mic, Info, RefreshCw } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Home, Mic, Info, RefreshCw, Share2, BarChart3 } from "lucide-react";
 import { Button } from "../components/ui/button";
-import { useEffect } from "react";
+import EmailPopup from "../components/EmailPopup";
+import ShareModal from "../components/ShareModal";
+import { useMember } from "../context/MemberContext";
 
 const ResultPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const result = location.state?.result;
+  const { member, hasSeenFirstResult, markFirstResultSeen } = useMember();
+  
+  const [showEmailPopup, setShowEmailPopup] = useState(false);
+  const [showShareModal, setShowShareModal] = useState(false);
 
   useEffect(() => {
     if (!result) {
       navigate("/");
+      return;
     }
-  }, [result, navigate]);
+
+    // Show email popup after first result if not a member
+    if (!member && !hasSeenFirstResult) {
+      const timer = setTimeout(() => {
+        setShowEmailPopup(true);
+        markFirstResultSeen();
+      }, 2000);
+      return () => clearTimeout(timer);
+    }
+  }, [result, navigate, member, hasSeenFirstResult, markFirstResultSeen]);
 
   if (!result) {
     return null;
@@ -37,15 +54,28 @@ const ResultPage = () => {
           <Home className="w-5 h-5 mr-2" />
           Home
         </Button>
-        <Button
-          variant="outline"
-          onClick={() => navigate("/info")}
-          className="rounded-full border-2 border-[#2D2D2D] shadow-brutal btn-press bg-white"
-          data-testid="info-button"
-        >
-          <Info className="w-5 h-5 mr-2" />
-          Learn More
-        </Button>
+        <div className="flex gap-2">
+          {member && (
+            <Button
+              variant="outline"
+              onClick={() => navigate("/stats")}
+              className="rounded-full border-2 border-[#2D2D2D] shadow-brutal btn-press bg-white"
+              data-testid="stats-button"
+            >
+              <BarChart3 className="w-5 h-5 mr-2" />
+              Stats
+            </Button>
+          )}
+          <Button
+            variant="outline"
+            onClick={() => navigate("/info")}
+            className="rounded-full border-2 border-[#2D2D2D] shadow-brutal btn-press bg-white"
+            data-testid="info-button"
+          >
+            <Info className="w-5 h-5 mr-2" />
+            Learn
+          </Button>
+        </div>
       </header>
 
       {/* Main Content */}
@@ -120,6 +150,22 @@ const ResultPage = () => {
             >
               {fun_message}
             </motion.p>
+
+            {/* Share Button */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.55 }}
+            >
+              <Button
+                onClick={() => setShowShareModal(true)}
+                className="bg-white text-[#2D2D2D] font-bold py-3 px-6 rounded-full border-2 border-[#2D2D2D] shadow-brutal btn-press"
+                data-testid="share-button"
+              >
+                <Share2 className="w-5 h-5 mr-2" />
+                Share Result
+              </Button>
+            </motion.div>
           </div>
 
           {/* Description Card */}
@@ -184,6 +230,23 @@ const ResultPage = () => {
       <footer className="p-6 text-center text-sm text-[#4A4A4A]">
         <p>This is for entertainment purposes only and should not replace professional medical advice.</p>
       </footer>
+
+      {/* Email Popup */}
+      <EmailPopup 
+        isOpen={showEmailPopup} 
+        onClose={() => setShowEmailPopup(false)} 
+      />
+
+      {/* Share Modal */}
+      <AnimatePresence>
+        {showShareModal && (
+          <ShareModal 
+            isOpen={showShareModal} 
+            onClose={() => setShowShareModal(false)}
+            result={result}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 };

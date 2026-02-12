@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Home, Mic, Baby, ExternalLink } from "lucide-react";
+import { Home, Mic, Baby, ExternalLink, Volume2 } from "lucide-react";
 import { Button } from "../components/ui/button";
+import AudioPlayer from "../components/AudioPlayer";
 import axios from "axios";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -22,11 +23,11 @@ const InfoPage = () => {
         console.error("Error fetching sounds:", error);
         // Fallback data
         setSounds([
-          { id: "neh", name: "Neh", meaning: "I'm Hungry!", color: "#FFADAD", description: "This sound is triggered by the sucking reflex.", tip: "Try offering a feed." },
-          { id: "owh", name: "Owh", meaning: "I'm Sleepy!", color: "#A0C4FF", description: "This sound is based on the yawning reflex.", tip: "Create a calm environment." },
-          { id: "heh", name: "Heh", meaning: "I'm Uncomfortable!", color: "#CAFFBF", description: "This breathy sound indicates physical discomfort.", tip: "Check the diaper or temperature." },
-          { id: "eairh", name: "Eairh", meaning: "I Have Lower Gas Pain!", color: "#FDFFB6", description: "This deeper sound comes from the abdomen.", tip: "Try bicycle legs or tummy massage." },
-          { id: "eh", name: "Eh", meaning: "I Need to Burp!", color: "#BDB2FF", description: "This short, repetitive sound indicates trapped air.", tip: "Hold baby upright and pat their back." },
+          { id: "neh", name: "Neh", meaning: "I'm Hungry!", color: "#FFADAD", description: "This sound is triggered by the sucking reflex.", tip: "Try offering a feed.", phonetic: "Sounds like 'neh' or 'nah'" },
+          { id: "owh", name: "Owh", meaning: "I'm Sleepy!", color: "#A0C4FF", description: "This sound is based on the yawning reflex.", tip: "Create a calm environment.", phonetic: "Sounds like a yawn 'owh'" },
+          { id: "heh", name: "Heh", meaning: "I'm Uncomfortable!", color: "#CAFFBF", description: "This breathy sound indicates physical discomfort.", tip: "Check the diaper or temperature.", phonetic: "Breathy 'heh' sound" },
+          { id: "eairh", name: "Eairh", meaning: "I Have Lower Gas Pain!", color: "#FDFFB6", description: "This deeper sound comes from the abdomen.", tip: "Try bicycle legs or tummy massage.", phonetic: "Deep 'eairh' from lower body" },
+          { id: "eh", name: "Eh", meaning: "I Need to Burp!", color: "#BDB2FF", description: "This short, repetitive sound indicates trapped air.", tip: "Hold baby upright and pat their back.", phonetic: "Short 'eh, eh, eh' pattern" },
         ]);
       } finally {
         setLoading(false);
@@ -136,7 +137,7 @@ const InfoPage = () => {
                 data-testid={`sound-card-${sound.id}`}
               >
                 <div className="p-6">
-                  <div className="flex flex-col md:flex-row md:items-center gap-4">
+                  <div className="flex flex-col md:flex-row md:items-start gap-4">
                     <div className="flex-shrink-0">
                       <div 
                         className="w-20 h-20 rounded-full border-3 border-[#2D2D2D] flex items-center justify-center bg-white shadow-brutal"
@@ -156,9 +157,32 @@ const InfoPage = () => {
                       >
                         {sound.meaning}
                       </h3>
+                      
+                      {/* Phonetic hint */}
+                      {sound.phonetic && (
+                        <div className="flex items-center gap-2 mb-3 bg-white/50 rounded-lg px-3 py-2 inline-block">
+                          <Volume2 className="w-4 h-4 text-[#2D2D2D]" />
+                          <span className="text-sm font-medium text-[#2D2D2D] italic">
+                            {sound.phonetic}
+                          </span>
+                        </div>
+                      )}
+                      
                       <p className="text-[#2D2D2D] mb-3">
                         {sound.description}
                       </p>
+                      
+                      {/* Sample Audio Player */}
+                      {sound.sample_audio_url && (
+                        <div className="mb-3">
+                          <AudioPlayer 
+                            src={sound.sample_audio_url} 
+                            label={`Listen to "${sound.name}"`}
+                            color={sound.color}
+                          />
+                        </div>
+                      )}
+                      
                       <div className="bg-white/50 rounded-xl p-3 inline-block">
                         <span className="font-bold text-[#2D2D2D]">Tip: </span>
                         <span className="text-[#2D2D2D]">{sound.tip}</span>
