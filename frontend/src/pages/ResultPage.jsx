@@ -7,6 +7,15 @@ import EmailPopup from "../components/EmailPopup";
 import ShareModal from "../components/ShareModal";
 import { useMember } from "../context/MemberContext";
 
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+
+// Helper to get full image URL
+const getImageUrl = (imageUrl) => {
+  if (!imageUrl) return "";
+  if (imageUrl.startsWith("http")) return imageUrl;
+  return `${BACKEND_URL}${imageUrl}`;
+};
+
 const ResultPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
