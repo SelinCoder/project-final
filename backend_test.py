@@ -344,9 +344,13 @@ class BabyTranslatorAPITester:
         # Run all tests
         self.test_root_endpoint()
         self.test_sounds_endpoint()
+        self.test_sounds_sample_audio_field()
         self.test_individual_sound_endpoint()
         self.test_invalid_sound_endpoint()
+        self.test_stats_endpoint()
+        self.test_members_endpoint()
         self.test_analyze_cry_endpoint()
+        self.test_analyze_cry_with_member_email()
         
         # Print summary
         print("\n" + "=" * 50)
