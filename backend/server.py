@@ -86,7 +86,7 @@ DUNSTAN_SOUNDS = {
         "description": "This short, repetitive sound indicates trapped air in the chest. Your baby is trying to release an air bubble from their upper digestive system. Listen for the 'Eh, eh, eh' pattern!",
         "tip": "Hold your baby upright against your shoulder and gently pat or rub their back. You can also try sitting them on your lap, supporting their chin, and patting their back.",
         "color": "#BDB2FF",
-        "image_url": "https://cdn-icons-png.flaticon.com/512/3048/3048354.png",
+        "image_url": "https://cdn-icons-png.flaticon.com/512/2454/2454314.png",
         "sample_audio_url": "https://www.soundjay.com/baby/sounds/baby-crying-05.mp3",
         "phonetic": "Short, repetitive 'eh, eh, eh' from chest area"
     }
