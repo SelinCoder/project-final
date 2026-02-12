@@ -199,6 +199,142 @@ class BabyTranslatorAPITester:
             self.log_result("Invalid sound endpoint", False, f"Error: {str(e)}")
             return False
 
+    def test_sounds_sample_audio_field(self):
+        """Test that /api/sounds returns sample_audio_url field for each sound"""
+        try:
+            response = requests.get(f"{self.api_url}/sounds", timeout=10)
+            
+            if response.status_code == 200:
+                sounds = response.json()
+                
+                # Check if all sounds have sample_audio_url field
+                sounds_with_audio = [sound for sound in sounds if "sample_audio_url" in sound and sound["sample_audio_url"]]
+                
+                if len(sounds_with_audio) == len(sounds):
+                    self.log_result("Sounds sample audio field", True, f"All {len(sounds)} sounds have sample_audio_url field")
+                    return True
+                else:
+                    missing_audio = len(sounds) - len(sounds_with_audio)
+                    self.log_result("Sounds sample audio field", False, f"{missing_audio} sounds missing sample_audio_url field")
+                    return False
+            else:
+                self.log_result("Sounds sample audio field", False, f"Status: {response.status_code}")
+                return False
+                
+        except Exception as e:
+            self.log_result("Sounds sample audio field", False, f"Error: {str(e)}")
+            return False
+
+    def test_stats_endpoint(self):
+        """Test /api/stats endpoint"""
+        try:
+            response = requests.get(f"{self.api_url}/stats", timeout=10)
+            
+            if response.status_code == 200:
+                stats = response.json()
+                
+                # Check required fields for stats structure
+                required_fields = ["total_analyses", "sound_distribution", "hourly_distribution", "daily_distribution", "insights"]
+                
+                if all(field in stats for field in required_fields):
+                    # Check if insights is a list
+                    if isinstance(stats["insights"], list):
+                        self.log_result("Stats endpoint", True, f"Stats structure correct, total analyses: {stats['total_analyses']}")
+                        return True
+                    else:
+                        self.log_result("Stats endpoint", False, "Insights field is not a list")
+                        return False
+                else:
+                    missing_fields = [field for field in required_fields if field not in stats]
+                    self.log_result("Stats endpoint", False, f"Missing fields: {missing_fields}")
+                    return False
+            else:
+                self.log_result("Stats endpoint", False, f"Status: {response.status_code}")
+                return False
+                
+        except Exception as e:
+            self.log_result("Stats endpoint", False, f"Error: {str(e)}")
+            return False
+
+    def test_members_endpoint(self):
+        """Test /api/members endpoint for creating/retrieving members"""
+        try:
+            # Test creating a new member
+            test_email = f"test_{datetime.now().strftime('%Y%m%d_%H%M%S')}@example.com"
+            member_data = {
+                "email": test_email,
+                "name": "Test User"
+            }
+            
+            response = requests.post(f"{self.api_url}/members", json=member_data, timeout=10)
+            
+            if response.status_code == 200:
+                member = response.json()
+                
+                # Check required fields
+                required_fields = ["id", "email", "created_at", "analysis_count"]
+                
+                if all(field in member for field in required_fields):
+                    if member["email"] == test_email:
+                        self.log_result("Members endpoint", True, f"Member created successfully: {member['email']}")
+                        return True
+                    else:
+                        self.log_result("Members endpoint", False, f"Email mismatch: expected {test_email}, got {member['email']}")
+                        return False
+                else:
+                    missing_fields = [field for field in required_fields if field not in member]
+                    self.log_result("Members endpoint", False, f"Missing fields: {missing_fields}")
+                    return False
+            else:
+                self.log_result("Members endpoint", False, f"Status: {response.status_code}")
+                return False
+                
+        except Exception as e:
+            self.log_result("Members endpoint", False, f"Error: {str(e)}")
+            return False
+
+    def test_analyze_cry_with_member_email(self):
+        """Test /api/analyze-cry endpoint with member_email parameter"""
+        try:
+            # Create a test member first
+            test_email = f"test_analysis_{datetime.now().strftime('%Y%m%d_%H%M%S')}@example.com"
+            member_data = {"email": test_email, "name": "Test Analysis User"}
+            
+            member_response = requests.post(f"{self.api_url}/members", json=member_data, timeout=10)
+            
+            if member_response.status_code != 200:
+                self.log_result("Analyze cry with member email", False, "Failed to create test member")
+                return False
+            
+            # Create a larger dummy audio file
+            dummy_audio_data = b'\x1a\x45\xdf\xa3' + b'dummy_audio_content' * 100  # Larger file
+            
+            files = {
+                'audio': ('test_cry.webm', dummy_audio_data, 'audio/webm')
+            }
+            
+            # Test analyze-cry with member email
+            url_with_member = f"{self.api_url}/analyze-cry?member_email={test_email}"
+            response = requests.post(url_with_member, files=files, timeout=30)
+            
+            if response.status_code == 200:
+                result = response.json()
+                
+                # Check if analysis_id is returned
+                if "analysis_id" in result and result["analysis_id"]:
+                    self.log_result("Analyze cry with member email", True, f"Analysis saved with ID: {result['analysis_id']}")
+                    return True
+                else:
+                    self.log_result("Analyze cry with member email", False, "No analysis_id returned")
+                    return False
+            else:
+                self.log_result("Analyze cry with member email", False, f"Status: {response.status_code}")
+                return False
+                
+        except Exception as e:
+            self.log_result("Analyze cry with member email", False, f"Error: {str(e)}")
+            return False
+
     def run_all_tests(self):
         """Run all backend tests"""
         print("🧪 Starting Baby Translator API Tests...")
