@@ -1,0 +1,120 @@
+{
+  "design_system": {
+    "typography": {
+      "font_family": {
+        "heading": "Fredoka, sans-serif",
+        "body": "Nunito, sans-serif"
+      },
+      "imports": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600;700&family=Nunito:wght@400;600;700&display=swap"
+      ],
+      "scale": {
+        "h1": "text-5xl md:text-7xl font-bold tracking-tight",
+        "h2": "text-3xl md:text-5xl font-semibold tracking-tight",
+        "h3": "text-2xl md:text-3xl font-semibold",
+        "body": "text-lg md:text-xl leading-relaxed",
+        "caption": "text-sm font-bold uppercase tracking-widest"
+      }
+    },
+    "colors": {
+      "palette": {
+        "background": "#FDFBF7",
+        "foreground": "#4A4A4A",
+        "primary": "#FF8FAB",
+        "secondary": "#A0C4FF",
+        "accent": "#FDFFB6",
+        "muted": "#E5E5E5",
+        "border": "#2D2D2D"
+      },
+      "semantic": {
+        "neh_hungry": "#FFADAD",
+        "owh_sleepy": "#A0C4FF",
+        "heh_discomfort": "#CAFFBF",
+        "eairh_gas": "#FDFFB6",
+        "eh_burp": "#BDB2FF"
+      }
+    },
+    "spacing": {
+      "container_padding": "p-6 md:p-12",
+      "section_gap": "gap-8 md:gap-16",
+      "element_gap": "gap-4"
+    },
+    "visual_enhancers": {
+      "border_radius": "rounded-3xl",
+      "shadows": "shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]",
+      "borders": "border-2 border-black",
+      "glassmorphism": "bg-white/60 backdrop-blur-lg border-2 border-black/10"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#FF8FAB] text-black font-bold py-4 px-8 rounded-full border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all active:translate-y-[4px] active:shadow-none",
+      "secondary": "bg-white text-black font-bold py-3 px-6 rounded-full border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:bg-gray-50 transition-all",
+      "record_btn": "w-48 h-48 rounded-full bg-[#FF6F61] border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center text-white text-2xl font-black uppercase tracking-widest hover:scale-105 active:scale-95 transition-transform duration-200 animate-pulse-slow"
+    },
+    "cards": {
+      "base": "bg-white rounded-3xl border-2 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]",
+      "result": "rounded-3xl border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] text-center flex flex-col items-center justify-center min-h-[60vh]"
+    },
+    "inputs": {
+      "base": "w-full bg-white border-2 border-black rounded-xl p-4 text-lg focus:ring-4 focus:ring-[#A0C4FF] focus:outline-none transition-all"
+    }
+  },
+  "layout_strategies": {
+    "mobile_first": "flex flex-col min-h-screen bg-[#FDFBF7]",
+    "grid_system": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8",
+    "alignment": "items-center justify-center"
+  },
+  "assets": {
+    "images": {
+      "neh_hungry": {
+        "url": "https://images.unsplash.com/photo-1549588167-2350464e784f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzR8MHwxfHNlYXJjaHwxfHxiYWJ5JTIwY3J5aW5nJTIwaHVuZ3J5JTIwZmFjZSUyMGNsb3NlJTIwdXB8ZW58MHx8fHwxNzcwOTI0NjM0fDA&ixlib=rb-4.1.0&q=85",
+        "alt": "Baby crying with open mouth (Neh - Hungry)"
+      },
+      "owh_sleepy": {
+        "url": "https://images.unsplash.com/photo-1591600649299-f71172333d85?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzJ8MHwxfHNlYXJjaHwzfHxjdXRlJTIwYmFieSUyMHNsZWVwaW5nJTIwY2xvc2UlMjB1cCUyMHNvZnQlMjBsaWdodGluZ3xlbnwwfHx8fDE3NzA5MjQ2Mjd8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Baby sleeping peacefully (Owh - Sleepy)"
+      },
+      "heh_discomfort": {
+        "url": "https://images.unsplash.com/photo-1762399940398-0f93ab14fd74?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwxfHxiYWJ5JTIwdW5jb21mb3J0YWJsZSUyMGZhY2UlMjBzcXVpcm1pbmd8ZW58MHx8fHwxNzcwOTI0NjM4fDA&ixlib=rb-4.1.0&q=85",
+        "alt": "Baby being comforted (Heh - Discomfort)"
+      },
+      "eairh_gas": {
+        "url": "https://images.unsplash.com/photo-1746300037160-16bb2d5055f9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHwzfHxiYWJ5JTIwZ2FzJTIwcGFpbiUyMGZhY2UlMjBncmltYWNlfGVufDB8fHx8MTc3MDkyNDY0M3ww&ixlib=rb-4.1.0&q=85",
+        "alt": "Baby crying in pain (Eairh - Lower Gas)"
+      },
+      "eh_burp": {
+        "url": "https://images.unsplash.com/photo-1537517573445-1a38b2fe4b99?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDZ8MHwxfHNlYXJjaHwxfHxiYWJ5JTIwYnVycGluZyUyMG92ZXIlMjBzaG91bGRlcnxlbnwwfHx8fDE3NzA5MjQ2NDl8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Baby over shoulder (Eh - Burp)"
+      }
+    },
+    "icons": {
+      "library": "lucide-react",
+      "mapping": {
+        "record": "Mic",
+        "stop": "Square",
+        "play": "Play",
+        "info": "Info",
+        "home": "Baby"
+      }
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. SETUP: Install 'lucide-react' and 'framer-motion' immediately.",
+    "2. THEME: Implement the 'Pastel Pop' aesthetic. Use the hex codes provided in 'colors.palette'. Do NOT use default Tailwind colors.",
+    "3. FONTS: Add the Google Fonts import to 'index.css' immediately. Apply 'font-heading' to all h1-h3 and 'font-body' to p, span, div.",
+    "4. LAYOUT: The app should feel like a 'Toy'. Use large border-radius (rounded-3xl) and thick borders (border-2 border-black).",
+    "5. RECORDING FLOW: The 'Record' button must be the hero of the home page. When recording, show a playful animation (e.g., a scaling blob or waveform).",
+    "6. RESULTS: The result page should be immersive. If the result is 'Neh', the whole background or a massive card should turn '#FFADAD' (Pastel Red).",
+    "7. MOCKING: Since we don't have a real AI backend for audio analysis yet, MOCK the result after a 3-second 'Analyzing...' delay. Randomly select one of the 5 sounds for the demo.",
+    "8. ACCESSIBILITY: Ensure high contrast for text. Use '#2D2D2D' (Warm Charcoal) for text on pastel backgrounds.",
+    "9. ROUTING: Use 'react-router-dom' for navigation between Home, Record, Result, and Info pages.",
+    "10. DATA-TESTID: Add 'data-testid' to the Record button, Stop button, and Result card."
+  ],
+  "universal_guidelines": [
+    "Avoid 'AI Slop': No generic gradients. Use solid pastel colors with hard borders.",
+    "Micro-interactions: Buttons should 'press down' (translate-y) on click.",
+    "Spacing: Use 'p-8' or 'p-12' for containers. Don't cram content.",
+    "Images: Use the provided Unsplash URLs. Do not use placeholders."
+  ]
+}
