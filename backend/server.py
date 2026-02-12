@@ -64,7 +64,7 @@ DUNSTAN_SOUNDS = {
         "description": "This breathy sound indicates physical discomfort. It could be a wet diaper, being too hot or cold, or an uncomfortable position. The 'H' sound is key here!",
         "tip": "Check the diaper, adjust clothing or room temperature, or try changing your baby's position. Sometimes a gentle cuddle is all they need!",
         "color": "#CAFFBF",
-        "image_url": "https://cdn-icons-png.flaticon.com/512/3048/3048371.png",
+        "image_url": "https://cdn-icons-png.flaticon.com/512/2913/2913502.png",
         "sample_audio_url": "https://www.soundjay.com/baby/sounds/baby-crying-03.mp3",
         "phonetic": "Breathy 'heh' or 'hah' sound, like a sigh"
     },
@@ -75,7 +75,7 @@ DUNSTAN_SOUNDS = {
         "description": "This deeper, more intense sound comes from the abdomen. When your baby is experiencing gas pain in their lower belly, they push out this distinctive 'Eairh' sound.",
         "tip": "Try bicycle legs, gentle tummy massage in clockwise circles, or hold your baby in a tummy-down position across your forearm (the 'colic carry').",
         "color": "#FDFFB6",
-        "image_url": "https://cdn-icons-png.flaticon.com/512/3048/3048379.png",
+        "image_url": "https://cdn-icons-png.flaticon.com/512/4727/4727445.png",
         "sample_audio_url": "https://www.soundjay.com/baby/sounds/baby-crying-04.mp3",
         "phonetic": "Deep 'eairh' or 'air' sound from lower body, strained"
     },
