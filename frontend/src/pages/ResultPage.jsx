@@ -106,10 +106,10 @@ const ResultPage = () => {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-              className="w-40 h-40 mx-auto mb-6 rounded-full border-4 border-[#2D2D2D] overflow-hidden shadow-brutal-lg"
+              className="w-40 h-40 mx-auto mb-6 rounded-full border-4 border-[#2D2D2D] overflow-hidden shadow-brutal-lg bg-white"
             >
               <img 
-                src={sound.image_url} 
+                src={getImageUrl(sound.image_url)} 
                 alt={sound.meaning}
                 className="w-full h-full object-cover"
               />
