@@ -1,40 +1,64 @@
 {
   "summary": {
-    "total_tests": 5,
-    "passed_tests": 5,
+    "total_tests": 9,
+    "passed_tests": 9,
     "success_rate": 1.0,
-    "timestamp": "2026-02-12T20:02:23.525461"
+    "timestamp": "2026-02-12T20:03:15.537607"
   },
   "results": [
     {
       "test": "Root API endpoint",
       "success": true,
       "details": "Status: 200, Message: Baby Translator API - Powered by Dunstan Baby Language",
-      "timestamp": "2026-02-12T20:02:11.769935"
+      "timestamp": "2026-02-12T20:03:03.332845"
     },
     {
       "test": "Sounds endpoint",
       "success": true,
       "details": "All 5 Dunstan sounds returned with correct structure",
-      "timestamp": "2026-02-12T20:02:11.814048"
+      "timestamp": "2026-02-12T20:03:03.373534"
+    },
+    {
+      "test": "Sounds sample audio field",
+      "success": true,
+      "details": "All 5 sounds have sample_audio_url field",
+      "timestamp": "2026-02-12T20:03:03.414213"
     },
     {
       "test": "Individual sound endpoint",
       "success": true,
       "details": "Successfully retrieved sound: Neh",
-      "timestamp": "2026-02-12T20:02:11.853930"
+      "timestamp": "2026-02-12T20:03:03.455549"
     },
     {
       "test": "Invalid sound endpoint",
       "success": true,
       "details": "Properly returns 404 for invalid sound ID",
-      "timestamp": "2026-02-12T20:02:11.931917"
+      "timestamp": "2026-02-12T20:03:03.492040"
+    },
+    {
+      "test": "Stats endpoint",
+      "success": true,
+      "details": "Stats structure correct, total analyses: 1",
+      "timestamp": "2026-02-12T20:03:03.531268"
+    },
+    {
+      "test": "Members endpoint",
+      "success": true,
+      "details": "Member created successfully: test_20260212_200303@example.com",
+      "timestamp": "2026-02-12T20:03:03.601164"
     },
     {
       "test": "Analyze cry endpoint",
       "success": true,
-      "details": "Analysis successful, sound: Neh, confidence: 91.63%",
-      "timestamp": "2026-02-12T20:02:23.523564"
+      "details": "Analysis successful, sound: Eh, confidence: 77.60%",
+      "timestamp": "2026-02-12T20:03:10.200946"
+    },
+    {
+      "test": "Analyze cry with member email",
+      "success": true,
+      "details": "Analysis saved with ID: 9920560c-4930-4889-bdb1-f25cbc18bbef",
+      "timestamp": "2026-02-12T20:03:15.536089"
     }
   ]
 }
