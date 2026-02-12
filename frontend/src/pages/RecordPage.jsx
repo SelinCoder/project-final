@@ -6,6 +6,7 @@ import { Button } from "../components/ui/button";
 import { toast } from "sonner";
 import axios from "axios";
 import AudioWaveform from "../components/AudioWaveform";
+import MicrophoneGuide from "../components/MicrophoneGuide";
 import { useMember } from "../context/MemberContext";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -18,6 +19,7 @@ const RecordPage = () => {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [recordingTime, setRecordingTime] = useState(0);
   const [analyser, setAnalyser] = useState(null);
+  const [showMicGuide, setShowMicGuide] = useState(false);
   const mediaRecorderRef = useRef(null);
   const chunksRef = useRef([]);
   const timerRef = useRef(null);
@@ -89,7 +91,8 @@ const RecordPage = () => {
       
     } catch (error) {
       console.error("Error accessing microphone:", error);
-      toast.error("Could not access microphone. Please allow microphone access.");
+      // Show the microphone guide instead of just a toast
+      setShowMicGuide(true);
     }
   };
 
@@ -137,6 +140,14 @@ const RecordPage = () => {
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
     return `${mins}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  const handleRetryMicrophone = () => {
+    setShowMicGuide(false);
+    // Small delay before retrying
+    setTimeout(() => {
+      startRecording();
+    }, 500);
   };
 
   return (
@@ -273,12 +284,24 @@ const RecordPage = () => {
                       <li>• Try to record at the start of the cry</li>
                     </ul>
                   </div>
+                  
+                  {/* Microphone permission hint */}
+                  <p className="mt-4 text-sm text-[#4A4A4A]">
+                    💡 Your browser will ask for microphone permission when you tap Record
+                  </p>
                 </div>
               )}
             </motion.div>
           )}
         </AnimatePresence>
       </main>
+
+      {/* Microphone Guide Modal */}
+      <MicrophoneGuide 
+        isOpen={showMicGuide} 
+        onClose={() => setShowMicGuide(false)}
+        onRetry={handleRetryMicrophone}
+      />
     </div>
   );
 };
