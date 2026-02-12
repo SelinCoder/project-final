@@ -48,7 +48,7 @@ DUNSTAN_SOUNDS = {
         "description": "This sound is triggered by the sucking reflex. When your baby says 'Neh', they're letting you know it's feeding time! The sound comes from the tongue being pushed to the roof of the mouth.",
         "tip": "Try offering a feed. If breastfeeding, check for a good latch. If bottle-feeding, make sure the milk flow is appropriate.",
         "color": "#FFADAD",
-        "image_url": "https://cdn-icons-png.flaticon.com/512/3048/3048398.png",
+        "image_url": "/static/images/baby_hungry.png",
         "sample_audio_url": "https://www.soundjay.com/baby/sounds/baby-crying-01.mp3",
         "phonetic": "Sounds like 'neh' or 'nah' with tongue touching roof of mouth"
     },
@@ -59,7 +59,7 @@ DUNSTAN_SOUNDS = {
         "description": "This sound is based on the yawning reflex. When your baby is tired, the 'Owh' sound comes out as they yawn. It's an oval-shaped mouth sound that signals sleep time!",
         "tip": "Create a calm, dark environment. Try gentle rocking, swaddling, or white noise to help your baby drift off to dreamland.",
         "color": "#A0C4FF",
-        "image_url": "https://cdn-icons-png.flaticon.com/512/3048/3048425.png",
+        "image_url": "/static/images/baby_sleepy.png",
         "sample_audio_url": "https://www.soundjay.com/baby/sounds/baby-crying-02.mp3",
         "phonetic": "Sounds like a yawn 'owh' or 'oah' with oval mouth shape"
     },
@@ -70,7 +70,7 @@ DUNSTAN_SOUNDS = {
         "description": "This breathy sound indicates physical discomfort. It could be a wet diaper, being too hot or cold, or an uncomfortable position. The 'H' sound is key here!",
         "tip": "Check the diaper, adjust clothing or room temperature, or try changing your baby's position. Sometimes a gentle cuddle is all they need!",
         "color": "#CAFFBF",
-        "image_url": "https://cdn-icons-png.flaticon.com/512/2913/2913502.png",
+        "image_url": "/static/images/baby_uncomfortable.png",
         "sample_audio_url": "https://www.soundjay.com/baby/sounds/baby-crying-03.mp3",
         "phonetic": "Breathy 'heh' or 'hah' sound, like a sigh"
     },
@@ -81,7 +81,7 @@ DUNSTAN_SOUNDS = {
         "description": "This deeper, more intense sound comes from the abdomen. When your baby is experiencing gas pain in their lower belly, they push out this distinctive 'Eairh' sound.",
         "tip": "Try bicycle legs, gentle tummy massage in clockwise circles, or hold your baby in a tummy-down position across your forearm (the 'colic carry').",
         "color": "#FDFFB6",
-        "image_url": "https://cdn-icons-png.flaticon.com/512/4727/4727445.png",
+        "image_url": "/static/images/baby_gas.png",
         "sample_audio_url": "https://www.soundjay.com/baby/sounds/baby-crying-04.mp3",
         "phonetic": "Deep 'eairh' or 'air' sound from lower body, strained"
     },
@@ -92,7 +92,7 @@ DUNSTAN_SOUNDS = {
         "description": "This short, repetitive sound indicates trapped air in the chest. Your baby is trying to release an air bubble from their upper digestive system. Listen for the 'Eh, eh, eh' pattern!",
         "tip": "Hold your baby upright against your shoulder and gently pat or rub their back. You can also try sitting them on your lap, supporting their chin, and patting their back.",
         "color": "#BDB2FF",
-        "image_url": "https://cdn-icons-png.flaticon.com/512/2454/2454314.png",
+        "image_url": "/static/images/baby_burp.png",
         "sample_audio_url": "https://www.soundjay.com/baby/sounds/baby-crying-05.mp3",
         "phonetic": "Short, repetitive 'eh, eh, eh' from chest area"
     }
